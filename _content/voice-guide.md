@@ -137,10 +137,10 @@ Rules:
 5. Her message is about the rest of your life. Never frame it as "doing well at work" or "performing better".
 6. Keep it flat. State what happened. No collapse language, no cliffhangers built on her pain.
 
-**Two corrections the list needs, for Priyanka to approve:**
+**Changes to the list:**
 
-- **Remove:** "Your work stayed immaculate while the private parts of your life came apart." (list line 106). It contains both phrases she rejected, and the list tells every writer to copy it. The same sentence is live on the About section of `index.html`.
-- **Add** her own words, which she gave us directly: "I spent 15 years in corporate as a high performer, sacrificing all other aspects of my life, until I burnt out." And her message: help people notice the early signs and act on them so the rest of their life doesn't pay.
+- **Done:** the "immaculate ... came apart" line is gone from the list and from the About section of `index.html`, replaced with her own words.
+- **Still to add, with her OK:** her message, in her words: help people notice the early signs and act on them so the rest of their life doesn't pay.
 
 ---
 
@@ -206,7 +206,7 @@ Line numbers are from the files as of commit `ae461af`. I have not changed any s
 
 | # | Post | Line | Text | Rule broken | Suggested fix |
 |---|---|---|---|---|---|
-| 1 | Story list | 106 | "Your work stayed immaculate while the private parts of your life came apart." | **STORY.** Rejected words "immaculate" and "came apart" sit on the list every writer copies | Replace with her words: "I spent 15 years in corporate as a high performer, sacrificing all other aspects of my life, until I burnt out." |
+| 1 | Story list | 106 | "Your work stayed immaculate while the private parts of your life came apart." | **STORY.** Rejected words on the list every writer copies | **Done 30 November:** replaced with her own line about sacrificing all other aspects of her life |
 | 2 | Post 3 | 226 | "I said that for years." | **STORY.** "For years" isn't on the list | Confirm with her, or "I said that a lot." (still needs her OK) |
 | 3 | Post 4 | 255 | "In animal studies, months of stress weakened..." | Science: I couldn't confirm the stress lasted months in Dias-Ferreira 2009; follow-up coverage describes weeks | "In animal studies, long-running stress weakened..." until the duration is checked in the paper's Methods |
 | 4 | Post 4 | 257 | "it looks exactly like coping" | Adverb | "it looks like coping" |
@@ -288,7 +288,6 @@ Line numbers are from the files as of commit `ae461af`. I have not changed any s
 
 ### Also seen outside the scripts and posts (not part of the table brief)
 
-- `index.html`, About: "my work stayed immaculate while the private parts of my life came apart." Both rejected phrases are live on the site.
 - `blog-why-high-performers.html`: "Almost everyone I work with arrives with the problem already identified." Breaks the client-claim rule.
 - `blog-cortisol-not-the-enemy.html`: "Morning light exposure ... is one of the most reliable inputs." The content plan's science check says the popular citation for this is a book, not a study.
 - `blog-habit-formation-myth.html`: "plastic surgeon's memoir" and "months of sustained stress" (same issues as rows 16 and 3).
