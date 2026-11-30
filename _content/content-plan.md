@@ -103,7 +103,7 @@ Body (sleep, energy, tension), Mind (switching off, looping thoughts), Drive (cy
 Every first-person line in a post must come from here. If a script says something about you that isn't on the list, cut it or confirm it first. Add to the list as you share more.
 
 - Fifteen years in corporate roles in Toronto at KPMG, Deloitte and CIBC, with an MBA from Rotman done part-time.
-- Your work stayed immaculate while the private parts of your life came apart.
+- You spent 15 years in corporate as a high performer, sacrificing all other aspects of your life, until you burnt out. (Her words.)
 - You were running on autopilot and couldn't switch off. You were living life in the third person, as if watching yourself.
 - Two weeks away changed nothing.
 - You realised the problem wasn't the workload. It was how you'd been running the whole time.
