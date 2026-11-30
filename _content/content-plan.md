@@ -127,44 +127,45 @@ Filming setup: phone at eye level, window light in front of you, quiet room, ver
 
 ## 3. The schedule
 
-Start date: Thursday 31 December 2026. Rescheduled on 30 November. Post numbers match the scripts in section 4, so some run out of number order.
+Start date: Monday 11 January 2027, when most people are back from summer leave. Rescheduled on 30 November. Post numbers match the scripts in section 4, so some run out of number order.
 
 | Date | Day | Post | Format | Title |
 |---|---|---|---|---|
-| 31 Dec | Thu | 1 | Text | Six years ago I left Toronto with nothing left |
-| 4 Jan | Mon | 3 | Text | "Fine. Just tired." |
-| 6 Jan | Wed | 2 | **Video** | I spent 15 years at KPMG, Deloitte and CIBC. I missed the signs. |
-| 8 Jan | Fri | 4 | Text | Autopilot, and living in the third person |
-| 11 Jan | Mon | 16 | Text | First week back. How long did it last? |
-| 13 Jan | Wed | 5 | **Video** | Weekends don't restore you anymore |
-| 15 Jan | Fri | 6 | Text | Two weeks off changed nothing |
-| 18 Jan | Mon | 7 | Text | Why high performers are the last to notice |
-| 20 Jan | Wed | 8 | **Video** | One thing to try tonight |
-| 22 Jan | Fri | 9 | Text | Things I needed to hear in my last year in corporate |
-| 25 Jan | Mon | 10 | Text | Three questions to ask yourself before Monday (first check-in CTA) |
-| 27 Jan | Wed | 11 | **Video** | Cortisol isn't the enemy |
-| 29 Jan | Fri | 12 | Text | The 21-day habit rule came from a surgeon's memoir |
-| 1 Feb | Mon | 13 | Text | Managers: check on your most reliable person |
-| 2 Feb | Tue | Story 1 | **Video** | The fifteen years (`30-day-scripts.md`, day 13) |
-| 3 Feb | Wed | Story 2 | **Video** | The stop (replaces post 14) |
-| 4 Feb | Thu | Story 3 | **Video** | What changed (discovery call CTA) |
-| 5 Feb | Fri | 19 | Text | Surface, Stabilise, Sustain |
-| 8 Feb | Mon | 18 | Text | What a discovery call actually is |
-| 10 Feb | Wed | 17 | **Video** | Is coaching therapy? I needed both. |
-| 12 Feb | Fri | 20 | **Video** | Take the check-in |
+| 11 Jan | Mon | 1 | Text | Six years ago I left Toronto with nothing left |
+| 13 Jan | Wed | 2 | **Video** | I spent 15 years at KPMG, Deloitte and CIBC. I missed the signs. |
+| 15 Jan | Fri | 16 | Text | First week back. How long did it last? |
+| 18 Jan | Mon | 3 | Text | "Fine. Just tired." |
+| 20 Jan | Wed | 5 | **Video** | Weekends don't restore you anymore |
+| 22 Jan | Fri | 4 | Text | Autopilot, and living in the third person |
+| 25 Jan | Mon | 6 | Text | Two weeks off changed nothing |
+| 27 Jan | Wed | 8 | **Video** | One thing to try tonight |
+| 29 Jan | Fri | 7 | Text | Why high performers are the last to notice |
+| 1 Feb | Mon | 9 | Text | Things I needed to hear in my last year in corporate |
+| 3 Feb | Wed | 11 | **Video** | Cortisol isn't the enemy |
+| 5 Feb | Fri | 10 | Text | Three questions to ask yourself before Monday (first check-in CTA) |
+| 8 Feb | Mon | 12 | Text | The 21-day habit rule came from a surgeon's memoir |
+| 9 Feb | Tue | Story 1 | **Video** | The fifteen years (`30-day-scripts.md`, day 13) |
+| 10 Feb | Wed | Story 2 | **Video** | The stop (replaces post 14) |
+| 11 Feb | Thu | Story 3 | **Video** | What changed (discovery call CTA) |
+| 15 Feb | Mon | 13 | Text | Managers: check on your most reliable person |
+| 17 Feb | Wed | 17 | **Video** | Is coaching therapy? I needed both. |
+| 19 Feb | Fri | 19 | Text | Surface, Stabilise, Sustain |
+| 22 Feb | Mon | 18 | Text | What a discovery call actually is |
+| 24 Feb | Wed | 20 | **Video** | Take the check-in |
 
 **Changes from the original order:**
-- Post 16 ("first week back") moved to 11 January, when most people return from summer leave. Posts 3 and 2 swapped so the first video lands on a Wednesday.
-- Post 14 is replaced by the three-part story series.
+- Post 16 ("first week back") moved to 15 January, the end of most people's first week back.
+- Post 14 is replaced by the three-part story series, which now runs in week 5, once people know you.
 - Post 15 ("before you switch off for summer") is out of season. Save it for December 2027.
 - Posts 17 to 20 are reordered so the method and the discovery call come before the final check-in video.
+- The story series week has five posts. Week 5 has no Friday post, so it stays at four.
 
-**Before 31 December:**
+**Before 11 January:**
 - Profile setup by 14 December.
-- The 20 personal messages by 18 December, before people leave for Christmas.
-- Filming batch one (posts 2, 5, 8) by 3 January.
-- Filming batch two (posts 11, 17, 20 and story parts 1 to 3) by 24 January.
-- Booking link live by 4 February.
+- The 20 personal messages in the week of 4 January, as people come back. Tell them your first post goes up on the 11th.
+- Filming batch one (posts 2, 5, 8) by 10 January.
+- Filming batch two (posts 11, 17, 20 and story parts 1 to 3) by 31 January.
+- Booking link live by 11 February.
 
 ---
 
