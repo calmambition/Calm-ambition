@@ -198,7 +198,7 @@ Rules:
 
 ## 8. Audit: lines in the 30 scripts and 20 posts that break this guide
 
-Line numbers are from the files as of commit `3d56055`. I have not changed any script or post. Priyanka decides each fix.
+Line numbers are from the files as of commit `ae461af`. I have not changed any script or post. Priyanka decides each fix.
 
 **Story flags** (claims about her life that aren't on the confirmed list) are marked **STORY**. Confirm them with her or cut them.
 
@@ -207,32 +207,32 @@ Line numbers are from the files as of commit `3d56055`. I have not changed any s
 | # | Post | Line | Text | Rule broken | Suggested fix |
 |---|---|---|---|---|---|
 | 1 | Story list | 106 | "Your work stayed immaculate while the private parts of your life came apart." | **STORY.** Rejected words "immaculate" and "came apart" sit on the list every writer copies | Replace with her words: "I spent 15 years in corporate as a high performer, sacrificing all other aspects of my life, until I burnt out." |
-| 2 | Post 3 | 224 | "I said that for years." | **STORY.** "For years" isn't on the list | Confirm with her, or "I said that a lot." (still needs her OK) |
-| 3 | Post 4 | 253 | "In animal studies, months of stress weakened..." | Science: I couldn't confirm the stress lasted months in Dias-Ferreira 2009; follow-up coverage describes weeks | "In animal studies, long-running stress weakened..." until the duration is checked in the paper's Methods |
-| 4 | Post 4 | 255 | "it looks exactly like coping" | Adverb | "it looks like coping" |
-| 5 | Post 5 | 284 | "You're lying still. You're not recovering." | Not X, it's Y | "You're lying still while your system keeps running." |
-| 6 | Post 5 | 294 | "it's not laziness and you're not imagining it" | Negative listing | "If that's you, something real is going on. Rest and recovery are two different things." |
-| 7 | Post 6 | 308 | "you're not broken" | Banned "broken" framing | Cut. Keep "You're not imagining it." |
-| 8 | Post 6 | 312 | "Researchers who track people through their holidays keep finding the same thing." | Science: no study named in the post | Name it: "Jessica de Bloom's team followed Dutch workers through their holidays..." and link in the first comment |
-| 9 | Post 7 | 336 | "That training is exactly what keeps it hidden." | Adverb | "That training keeps it hidden." |
-| 10 | Post 9 | 385 | "Your ambition isn't the problem. Running it with no recovery is." | Not X, it's Y | "You can keep your ambition. Running it with no recovery is what has to change." |
-| 11 | Post 10 | 402 | "I built a free check-in for exactly this." | Adverb | "I built a free check-in for this." |
-| 12 | Post 11 | 420 | "Every wellness account wants you to lower your cortisol. That's the wrong goal." | Lazy extreme | "A lot of wellness content tells you to lower your cortisol. In burnout, that's the wrong goal." |
-| 13 | Post 11 | 424 | Cortisol timing presented as settled | Science: missing caveat. Her own blog cites Rothe 2020, which found the burnout evidence too inconsistent for one cortisol signature | Add: "The research is still messy, but the pattern researchers keep pointing to is timing." |
-| 14 | Post 11 | 426 | "So the goal isn't less cortisol. It's getting the rhythm back." | Not X, it's Y | "So aim for the rhythm. One of the simplest places to start..." |
-| 15 | Post 11 | 438 | "Your cortisol isn't the enemy. The rhythm is." | Contrast and tagline; also says the rhythm is the enemy, which is wrong | "Why 'lower your cortisol' is the wrong goal in burnout." |
-| 16 | Post 12 | 448 | "a plastic surgeon's memoir in 1960" | Science: *Psycho-Cybernetics* is a self-help book, not a memoir | "a plastic surgeon's self-help book in 1960" |
-| 17 | Post 14 | 498 | On-screen: "I fixed my burnout by stopping everything. That's the problem." | Rejected word "fix" in the hook | "I recovered by stopping everything. You probably can't." |
-| 18 | Post 14 | 504 | "For the first time in my adult life, I had a complete stop." | **STORY.** List says "the one thing I'd never been able to arrange for myself", not "first time in my adult life" | Use the list wording: "I got the one thing I'd never been able to arrange for myself: a complete stop." |
-| 19 | Post 14 | 508 | "But here's the honest part." | Throat-clearing | Cut. Start at "You probably can't do that." |
-| 20 | Post 14 | 516 | "That's the gap I work in." | Tagline | "I help people make that change without stopping everything." |
-| 21 | Post 16 | 552 | "the break didn't fail. It did what breaks do" | Not X, it's Y | "the break did what breaks do: it took the pressure off for a while." |
-| 22 | Post 16 | 556 to 558 | "isn't 'how do I hold on...' It's 'what's one thing...'" | Not X, it's Y | "So for January, ask: what's one thing I want to run differently this year?" |
-| 23 | Post 18 | 607 | "Most people know straight away" | Client generalisation | Her site wording: "People usually know." |
-| 24 | Post 19 | 629 | "It never tells you how." | Lazy extreme | "It skips the how." |
-| 25 | Video bank | 697 | "That doesn't mean you're broken. It means the holiday was treating the wrong thing." | "Broken" framing and contrast | "The holiday took the pressure off. It didn't change how you work." |
-| 26 | Video bank | 721 | "a surgeon's memoir, not a study" | Science (self-help book) and contrast | "That number came from a surgeon's self-help book." |
-| 27 | Video bank | 723 | "it took far longer, it varied hugely" | Adverbs | "it took between 18 and 254 days, and fewer than half got there." |
+| 2 | Post 3 | 226 | "I said that for years." | **STORY.** "For years" isn't on the list | Confirm with her, or "I said that a lot." (still needs her OK) |
+| 3 | Post 4 | 255 | "In animal studies, months of stress weakened..." | Science: I couldn't confirm the stress lasted months in Dias-Ferreira 2009; follow-up coverage describes weeks | "In animal studies, long-running stress weakened..." until the duration is checked in the paper's Methods |
+| 4 | Post 4 | 257 | "it looks exactly like coping" | Adverb | "it looks like coping" |
+| 5 | Post 5 | 286 | "You're lying still. You're not recovering." | Not X, it's Y | "You're lying still while your system keeps running." |
+| 6 | Post 5 | 296 | "it's not laziness and you're not imagining it" | Negative listing | "If that's you, something real is going on. Rest and recovery are two different things." |
+| 7 | Post 6 | 310 | "you're not broken" | Banned "broken" framing | Cut. Keep "You're not imagining it." |
+| 8 | Post 6 | 314 | "Researchers who track people through their holidays keep finding the same thing." | Science: no study named in the post | Name it: "Jessica de Bloom's team followed Dutch workers through their holidays..." and link in the first comment |
+| 9 | Post 7 | 338 | "That training is exactly what keeps it hidden." | Adverb | "That training keeps it hidden." |
+| 10 | Post 9 | 387 | "Your ambition isn't the problem. Running it with no recovery is." | Not X, it's Y | "You can keep your ambition. Running it with no recovery is what has to change." |
+| 11 | Post 10 | 404 | "I built a free check-in for exactly this." | Adverb | "I built a free check-in for this." |
+| 12 | Post 11 | 422 | "Every wellness account wants you to lower your cortisol. That's the wrong goal." | Lazy extreme | "A lot of wellness content tells you to lower your cortisol. In burnout, that's the wrong goal." |
+| 13 | Post 11 | 426 | Cortisol timing presented as settled | Science: missing caveat. Her own blog cites Rothe 2020, which found the burnout evidence too inconsistent for one cortisol signature | Add: "The research is still messy, but the pattern researchers keep pointing to is timing." |
+| 14 | Post 11 | 428 | "So the goal isn't less cortisol. It's getting the rhythm back." | Not X, it's Y | "So aim for the rhythm. One of the simplest places to start..." |
+| 15 | Post 11 | 440 | "Your cortisol isn't the enemy. The rhythm is." | Contrast and tagline; also says the rhythm is the enemy, which is wrong | "Why 'lower your cortisol' is the wrong goal in burnout." |
+| 16 | Post 12 | 450 | "a plastic surgeon's memoir in 1960" | Science: *Psycho-Cybernetics* is a self-help book, not a memoir | "a plastic surgeon's self-help book in 1960" |
+| 17 | Post 14 (now replaced in the schedule by day 14; fix if you reuse it) | 500 | On-screen: "I fixed my burnout by stopping everything. That's the problem." | Rejected word "fix" in the hook | "I recovered by stopping everything. You probably can't." |
+| 18 | Post 14 | 506 | "For the first time in my adult life, I had a complete stop." | **STORY.** List says "the one thing I'd never been able to arrange for myself", not "first time in my adult life" | Use the list wording: "I got the one thing I'd never been able to arrange for myself: a complete stop." |
+| 19 | Post 14 | 510 | "But here's the honest part." | Throat-clearing | Cut. Start at "You probably can't do that." |
+| 20 | Post 14 | 518 | "That's the gap I work in." | Tagline | "I help people make that change without stopping everything." |
+| 21 | Post 16 | 554 | "the break didn't fail. It did what breaks do" | Not X, it's Y | "the break did what breaks do: it took the pressure off for a while." |
+| 22 | Post 16 | 558 to 560 | "isn't 'how do I hold on...' It's 'what's one thing...'" | Not X, it's Y | "So for January, ask: what's one thing I want to run differently this year?" |
+| 23 | Post 18 | 609 | "Most people know straight away" | Client generalisation | Her site wording: "People usually know." |
+| 24 | Post 19 | 631 | "It never tells you how." | Lazy extreme | "It skips the how." |
+| 25 | Video bank | 699 | "That doesn't mean you're broken. It means the holiday was treating the wrong thing." | "Broken" framing and contrast | "The holiday took the pressure off. It didn't change how you work." |
+| 26 | Video bank | 723 | "a surgeon's memoir, not a study" | Science (self-help book) and contrast | "That number came from a surgeon's self-help book." |
+| 27 | Video bank | 725 | "it took far longer, it varied hugely" | Adverbs | "it took between 18 and 254 days, and fewer than half got there." |
 
 ### `_content/30-day-scripts.md`
 
