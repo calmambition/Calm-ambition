@@ -142,7 +142,9 @@ Filming setup: phone at eye level, window light in front of you, quiet room, ver
 | 11 | 9 Dec | Wed | **Video** | Explain | Cortisol isn't the enemy |
 | 12 | 11 Dec | Fri | Text | Explain | The 21-day habit rule came from a surgeon's memoir |
 | 13 | 14 Dec | Mon | Text | Recognise | Managers: check on your most reliable person |
-| 14 | 16 Dec | Wed | **Video** | Story | I moved to the other side of the world. You probably can't. |
+| 14a | 15 Dec | Tue | **Video** | Story | Story series part 1: the fifteen years (`30-day-scripts.md`, day 13) |
+| 14b | 16 Dec | Wed | **Video** | Story | Story series part 2: the stop (replaces the old post 14) |
+| 14c | 17 Dec | Thu | **Video** | Story | Story series part 3: what changed (discovery call CTA) |
 | 15 | 18 Dec | Fri | Text | Try this | Before you switch off for summer |
 | | 21 Dec to 9 Jan | | | | Summer break. Reply to comments only. |
 | 16 | 12 Jan | Mon | Text | Recognise | First week back. How long did it last? |
