@@ -158,7 +158,7 @@ Start date: Monday 11 January 2027, when most people are back from summer leave.
 - Post 14 is replaced by the three-part story series, which now runs in week 5, once people know you.
 - Post 15 ("before you switch off for summer") is out of season. Save it for December 2027.
 - Posts 17 to 20 are reordered so the method and the discovery call come before the final check-in video.
-- The story series week has five posts. Week 5 has no Friday post, so it stays at four.
+- The story series week (8 to 11 February) has four posts and no Friday post.
 
 **Before 11 January:**
 - Profile setup by 14 December.
