@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Intake form | Calm Ambition</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F0E8,#121A14);--card:light-dark(#FAF8F4,#1A241C);--ink:light-dark(#1E2820,#F5F0E8);
+--muted:light-dark(#4A5A4C,#B8CEB4);--sage:light-dark(#3D5C3D,#B8CEB4);--btn:light-dark(#3D5C3D,#B8CEB4);--btnink:light-dark(#FAF8F4,#121A14);
+--band:light-dark(#2E3D30,#0C120E);--gold:light-dark(#A98E5F,#D8C49A);--line:light-dark(#DDD6C8,#33443A);
+--field:light-dark(#FFFFFF,#141D16);--soft:light-dark(#E7EEE4,#203024);--bad:light-dark(#9A3B2E,#F0A898)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.08;margin:0}
+a{color:var(--sage)}
+header{background:var(--band);color:#F5F0E8;padding:28px max(5vw,16px) 96px}
+.wrap{max-width:760px;margin:0 auto}
+[hidden]{display:none!important}
+.mark a{color:inherit;text-decoration:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.thanks{text-align:center;padding:24px 0 8px}.thanks h2{margin-bottom:12px}.thanks p{color:var(--muted);max-width:52ch;margin:0 auto 10px}
+.mark{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:.26em;font-size:15px;text-transform:uppercase;color:#D8C49A;padding-bottom:22px;border-bottom:1px solid rgba(216,196,154,.35);margin-bottom:28px}
+header h1{font-size:clamp(36px,6vw,52px);font-weight:400;color:#F5F0E8}
+header p{margin:12px 0 0;color:#D8E4D4;max-width:58ch}
+header .sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:21px;color:#D8C49A;margin-top:8px}
+main{padding:0 max(3vw,12px);margin-top:-64px}
+.card{background:var(--card);max-width:760px;margin:0 auto;border:1px solid var(--line);border-top:2px solid var(--gold);padding:clamp(20px,4vw,44px)}
+.steps{display:flex;gap:6px;overflow-x:auto;margin:0 0 22px;padding:0;list-style:none}
+.steps li{flex:1 0 96px;font-size:13px;color:var(--muted);padding-top:9px;border-top:3px solid var(--line)}
+.steps li.on{color:var(--ink);border-color:var(--sage);font-weight:500}
+.steps li.done{border-color:var(--gold)}
+section[data-step]{display:none}section[data-step].show{display:block}
+section h2{font-size:clamp(30px,5vw,40px);margin-bottom:6px}
+.lead{color:var(--muted);margin:0 0 24px;max-width:62ch}
+.q{margin:0 0 26px;border:0;padding:0}
+.q>label,.q>legend,.qt{display:block;font-weight:400;margin-bottom:8px;padding:0}
+.req{color:var(--gold);font-weight:500}
+.hint{display:block;font-size:14px;color:var(--muted);margin:-4px 0 10px}
+input[type=text],input[type=email],input[type=tel],input[type=date],textarea{width:100%;font:16px/1.5 Jost,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:3px;padding:11px 13px;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,.opt input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 18px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;display:inline-flex}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--field);font-size:16px}
+.opt input:checked+span{background:var(--sage);border-color:var(--sage);color:var(--btnink)}
+.other{margin-top:10px;display:none}.other.show{display:block}
+.q>.check,.check{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);background:var(--field);margin-bottom:10px;border-radius:3px;cursor:pointer}
+.check input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--sage)}
+.notice{background:var(--soft);padding:18px 20px;margin:0 0 26px;border-left:2px solid var(--gold)}
+.notice dl{margin:0}.notice dt{font-weight:500;margin-top:10px}.notice dt:first-child{margin-top:0}.notice dd{margin:2px 0 0;color:var(--muted)}
+.sub-h{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;margin:8px 0 14px;padding-top:16px;border-top:1px solid var(--line)}
+.scale{display:grid;gap:14px;margin-top:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 12px;align-items:center}
+.row label{font-size:16px}
+.row output{text-align:right;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;color:var(--sage)}
+.row output.unset{font-family:Jost,sans-serif;font-size:13px;color:var(--muted)}
+.row input{grid-column:1/-1;width:100%;accent-color:var(--sage);height:32px}
+.ends{grid-column:1/-1;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:-6px}
+.err{display:none;color:var(--bad);font-size:15px;margin-top:6px}
+.bad .err{display:block}.bad input[type=text],.bad input[type=email],.bad input[type=tel],.bad input[type=date],.bad textarea{border-color:var(--bad)}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+button,.btn{font:400 15px Jost,system-ui,sans-serif;letter-spacing:.04em;min-height:48px;padding:12px 26px;border-radius:2px;cursor:pointer;border:1px solid var(--btn);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.pri{background:var(--btn);color:var(--btnink)}
+.sec{background:transparent;color:var(--btn)}
+.quiet{border:0;background:none;color:var(--muted);text-decoration:underline;padding:12px 0}
+.saved{font-size:13px;color:var(--muted);margin:10px 0 0}
+#done{display:none}#done.show{display:block}
+#out{width:100%;min-height:220px;font:14px/1.5 ui-monospace,Menlo,monospace;margin:14px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.status{font-size:15px;color:var(--sage);margin:10px 0 0;min-height:1.5em}
+details{border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+summary{cursor:pointer;font-weight:400;min-height:44px;display:flex;align-items:center}
+details ol{padding-left:22px;color:var(--muted)}details li{margin-bottom:8px}
+.help{background:var(--band);color:#F5F0E8;padding:30px max(5vw,16px) 40px;margin-top:48px}
+.help h2{font-size:26px;color:#D8C49A;margin-bottom:10px}
+.help p{margin:6px 0;color:#D8E4D4;max-width:70ch}.help b{color:#F5F0E8;font-weight:500}
+.help a{color:#F5F0E8}
+@media (prefers-reduced-motion:no-preference){section[data-step].show{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="mark"><a href="../">Calm Ambition</a></div>
+    <h1>Before we begin</h1>
+    <p class="sub">For founding clients of the Calm Ambition 3-Month Programme</p>
+    <p>Thank you for filling this in. It takes about 10 minutes, and your answers save on this device as you go. They help me check that coaching is the right support for you right now, and plan our first session around your situation.</p>
+  </div>
+</header>
+
+<main>
+<form class="card" id="f" novalidate>
+  <ol class="steps" id="steps" aria-label="Progress">
+    <li>Privacy</li><li>About you</li><li>Work and life</li><li>Your goals</li><li>Check and send</li>
+  </ol>
+
+  <section data-step="0" data-name="Part A. Privacy and consent">
+    <h2>Your privacy</h2>
+    <p class="lead">Please read this before you answer anything else. Questions marked <span class="req">*</span> are required. You can skip any other question.</p>
+    <div class="notice">
+      <dl>
+        <dt>Who is collecting your information</dt><dd>Priyanka Jain, trading as Calm Ambition, hello@calmambition.com.au.</dd>
+        <dt>What I collect</dt><dd>Your contact details, information about your work and life, your goals, and information about your physical and mental health. Health information is sensitive information under privacy law, so I need your consent to collect it.</dd>
+        <dt>Why</dt><dd>To check that coaching is safe and suitable for you, to plan our sessions, to refer you to other support if you need it, and to get you help in an emergency.</dd>
+        <dt>Who sees it</dt><dd>Only me. When you press Send, your answers come to me by email, passing through the services that run this website (Cloudflare and Resend). I keep them privately, where nobody else can access them. I may discuss my work with a supervisor without your name or anything that identifies you. I share information without your consent only where the law requires or allows it, such as a serious and imminent threat to someone's life or safety.</dd>
+        <dt>Health questions</dt><dd>We'll go through the health and wellbeing questions together on a short call before our first session, so they aren't on this form. You can read them at the end.</dd>
+        <dt>How long I keep it</dt><dd>NSW law requires me to keep your records for 7 years after our last session. Then I delete them securely.</dd>
+        <dt>Your rights</dt><dd>You can ask to see or correct your information at any time. Email me at hello@calmambition.com.au. If you're not happy with how I handle a concern, you can complain to the Office of the Australian Information Commissioner (oaic.gov.au) or, in New Zealand, the Privacy Commissioner (privacy.org.nz).</dd>
+      </dl>
+    </div>
+    <div class="q" data-q="Consent to collect and use information, including health information">
+      <label class="check"><input type="checkbox" id="c1" required><span><span class="req">*</span> I consent to Priyanka Jain collecting, storing and using the information I give in this form and during coaching, including health information, for the purposes above.</span></label>
+      <p class="err">Please tick this to continue.</p>
+    </div>
+    <div class="q" data-q="Understands coaching is not therapy or medical care">
+      <label class="check"><input type="checkbox" id="c2" required><span><span class="req">*</span> I understand that coaching is not therapy, counselling or medical care, and doesn't replace care from my GP or other health professionals.</span></label>
+      <p class="err">Please tick this to continue.</p>
+    </div>
+    <p class="sub-h">Optional consents</p>
+    <p class="hint">You can change these at any time by telling me.</p>
+    <div class="q" data-q="May contact GP after discussing it first">
+      <label class="check"><input type="checkbox" id="c3"><span>If Priyanka is concerned about my health, she may contact my GP after discussing it with me first.</span></label>
+    </div>
+    <div class="q" data-q="May contact emergency contact if at serious risk and unreachable">
+      <label class="check"><input type="checkbox" id="c4"><span>If Priyanka believes I'm at serious risk and can't reach me, she may contact my emergency contact.</span></label>
+    </div>
+  </section>
+
+  <section data-step="1" data-name="Part B. About you">
+    <h2>About you</h2>
+    <p class="lead">The basics, so I can reach you and know who to call in an emergency.</p>
+    <div class="grid">
+      <div class="q" data-q="Full name"><label for="b_name">Full name <span class="req">*</span></label><input type="text" id="b_name" autocomplete="name" required><p class="err">Please add your full name.</p></div>
+      <div class="q" data-q="Name to use"><label for="b_pref">Name you'd like me to use</label><input type="text" id="b_pref" autocomplete="nickname"></div>
+      <div class="q" data-q="Pronouns"><label for="b_pro">Pronouns</label><input type="text" id="b_pro"></div>
+      <div class="q" data-q="Date of birth"><label for="b_dob">Date of birth <span class="req">*</span></label><input type="date" id="b_dob" autocomplete="bday" required><p class="err">Please add your date of birth.</p></div>
+      <div class="q" data-q="Email"><label for="b_email">Email <span class="req">*</span></label><input type="email" id="b_email" autocomplete="email" required><p class="err">Please add an email address I can reach you on.</p></div>
+      <div class="q" data-q="Mobile"><label for="b_mob">Mobile <span class="req">*</span></label><input type="tel" id="b_mob" autocomplete="tel" required><p class="err">Please add your mobile number.</p></div>
+    </div>
+    <div class="q" data-q="Home address"><label for="b_addr">Home address <span class="req">*</span></label><input type="text" id="b_addr" autocomplete="street-address" required><p class="err">Please add your home address.</p></div>
+    <fieldset class="q" data-q="Country"><legend>Country <span class="req">*</span></legend>
+      <div class="opts"><label class="opt"><input type="radio" name="b_country" value="Australia" required><span>Australia</span></label><label class="opt"><input type="radio" name="b_country" value="New Zealand"><span>New Zealand</span></label></div>
+      <p class="err">Please choose one.</p></fieldset>
+
+    <p class="sub-h">Emergency contact</p>
+    <div class="grid">
+      <div class="q" data-q="Emergency contact name"><label for="e_name">Name <span class="req">*</span></label><input type="text" id="e_name" required><p class="err">Please add a name.</p></div>
+      <div class="q" data-q="Emergency contact relationship"><label for="e_rel">Relationship to you <span class="req">*</span></label><input type="text" id="e_rel" required><p class="err">Please add how you know them.</p></div>
+      <div class="q" data-q="Emergency contact phone"><label for="e_ph">Phone <span class="req">*</span></label><input type="tel" id="e_ph" required><p class="err">Please add their phone number.</p></div>
+    </div>
+    <fieldset class="q" data-q="Emergency contact knows they're listed"><legend>Does this person know you've listed them?</legend>
+      <div class="opts"><label class="opt"><input type="radio" name="e_knows" value="Yes"><span>Yes</span></label><label class="opt"><input type="radio" name="e_knows" value="Not yet"><span>Not yet, I'll tell them</span></label></div></fieldset>
+
+    <p class="sub-h">Your GP</p>
+    <fieldset class="q" data-q="Has a regular GP"><legend>Do you have a regular GP?</legend>
+      <div class="opts"><label class="opt"><input type="radio" name="g_has" value="Yes"><span>Yes</span></label><label class="opt"><input type="radio" name="g_has" value="No"><span>No</span></label></div></fieldset>
+    <div class="grid">
+      <div class="q" data-q="GP name and practice"><label for="g_name">GP name and practice</label><input type="text" id="g_name"></div>
+      <div class="q" data-q="GP practice phone"><label for="g_ph">Practice phone</label><input type="tel" id="g_ph"></div>
+    </div>
+  </section>
+
+  <section data-step="2" data-name="Part C. Work and life">
+    <h2>Your work and life</h2>
+    <p class="lead">A picture of what your weeks look like right now.</p>
+    <div class="q" data-q="Role and industry"><label for="w_role">What's your role, and what industry do you work in? <span class="req">*</span></label><input type="text" id="w_role" required><p class="err">Please tell me your role and industry.</p></div>
+    <div class="q" data-q="Hours worked in a typical week"><label for="w_hours">Roughly how many hours do you work in a typical week, including evenings and weekends?</label><input type="text" id="w_hours" inputmode="numeric"></div>
+    <fieldset class="q" data-q="Work status right now"><legend>Which of these describes you right now? <span class="req">*</span></legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="w_status" value="Working as normal" required><span>Working as normal</span></label>
+        <label class="opt"><input type="radio" name="w_status" value="Working reduced hours"><span>Working reduced hours</span></label>
+        <label class="opt"><input type="radio" name="w_status" value="On leave"><span>On leave</span></label>
+        <label class="opt"><input type="radio" name="w_status" value="Between roles"><span>Between roles</span></label>
+        <label class="opt"><input type="radio" name="w_status" value="Other"><span>Other</span></label>
+      </div>
+      <input type="text" class="other" id="w_status_o" aria-label="Other, please describe" placeholder="Please describe">
+      <p class="err">Please choose one.</p></fieldset>
+    <fieldset class="q" data-q="How long feeling this way"><legend>How long have you been feeling the way that brought you here?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="w_long" value="Less than 3 months"><span>Less than 3 months</span></label>
+        <label class="opt"><input type="radio" name="w_long" value="3 to 12 months"><span>3 to 12 months</span></label>
+        <label class="opt"><input type="radio" name="w_long" value="1 to 2 years"><span>1 to 2 years</span></label>
+        <label class="opt"><input type="radio" name="w_long" value="More than 2 years"><span>More than 2 years</span></label>
+      </div></fieldset>
+    <div class="q" data-q="Biggest pressures"><label for="w_press">What are the biggest pressures on you at the moment, at work and outside it?</label><textarea id="w_press"></textarea></div>
+    <div class="q" data-q="Caring for anyone"><label for="w_care">Do you care for anyone (children, a parent, a partner)?</label><input type="text" id="w_care"></div>
+    <div class="q" data-q="What they've tried"><label for="w_tried">What have you already tried to feel better? What helped, even a little, and what didn't?</label><textarea id="w_tried"></textarea></div>
+  </section>
+
+  <section data-step="3" data-name="Part D. What you want from coaching">
+    <h2>What you want from coaching</h2>
+    <p class="lead">There are no right answers here. A few honest lines is plenty.</p>
+    <div class="q" data-q="Why look for support now"><label for="d_why">What made you decide to look for support now? <span class="req">*</span></label><textarea id="d_why" required></textarea><p class="err">Please share a line or two.</p></div>
+    <div class="q" data-q="If the next 12 weeks go well"><label for="d_12">If the next 12 weeks go well, what will be different? <span class="req">*</span></label><textarea id="d_12" required></textarea><p class="err">Please share a line or two.</p></div>
+    <div class="q" data-q="Baseline (0 worst, 10 best)">
+      <span class="qt">Where would you put yourself today?</span>
+      <span class="hint">Slide each one, from 0 (worst) to 10 (best). I'll ask these again at the end so you can see what's shifted. This isn't a test or a diagnosis.</span>
+      <div class="scale" id="scale"></div>
+    </div>
+    <div class="q" data-q="How they like to work"><label for="d_how">Is there anything about how you like to work, or how you don't, that I should know?</label><textarea id="d_how"></textarea></div>
+  </section>
+
+  <section data-step="4" data-name="Part G. Declaration">
+    <h2>Check and send</h2>
+    <p class="lead">Last step. Confirm the two statements below, then send your answers to me.</p>
+    <div class="q" data-q="Information is accurate">
+      <label class="check"><input type="checkbox" id="g1" required><span><span class="req">*</span> The information I've given is accurate to the best of my knowledge.</span></label>
+      <p class="err">Please tick this to finish.</p></div>
+    <div class="q" data-q="Will tell Priyanka about significant changes">
+      <label class="check"><input type="checkbox" id="g2" required><span><span class="req">*</span> I'll tell Priyanka if my health, medication or treatment changes significantly during the programme.</span></label>
+      <p class="err">Please tick this to finish.</p></div>
+    <div class="grid">
+      <div class="q" data-q="Signed (name)"><label for="g_sig">Your name <span class="req">*</span></label><input type="text" id="g_sig" required><p class="err">Please type your name.</p></div>
+      <div class="q" data-q="Date"><label for="g_date">Date <span class="req">*</span></label><input type="date" id="g_date" required><p class="err">Please add today's date.</p></div>
+    </div>
+
+    <label class="hp" aria-hidden="true">Leave this empty<input type="text" id="website" tabindex="-1" autocomplete="off"></label>
+
+    <div id="done" role="region" aria-label="Your answers">
+      <h3 class="sub-h">Your answers didn't send</h3>
+      <p>Sorry, something went wrong on my end. You can try Send again, or copy your answers and paste them into an email to <b>hello@calmambition.com.au</b>.</p>
+      <div class="acts">
+        <button type="button" class="pri" id="copy">Copy my answers</button>
+        <a class="btn sec" id="mail" href="mailto:hello@calmambition.com.au">Open an email</a>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <textarea id="out" readonly aria-label="Your answers as text"></textarea>
+      <button type="button" class="quiet" id="clear">Clear my answers from this device</button>
+    </div>
+
+    <details>
+      <summary>See the questions we'll go through on our call</summary>
+      <p class="hint">I ask everyone these. Burnout can bring dark thoughts, and many people have them. A yes doesn't mean I won't work with you. It means we'll talk it through first, and we may get you some extra support before or alongside coaching.</p>
+      <ol>
+        <li>Are you currently seeing a GP, psychologist, counsellor, psychiatrist or other health professional? Do they know you're starting coaching?</li>
+        <li>Have you been diagnosed with a mental health condition, now or in the past? Are you receiving treatment for it now?</li>
+        <li>Do you have a physical health condition that affects your energy, sleep, or ability to take part in video sessions?</li>
+        <li>Are you taking medication that affects your sleep, mood or energy, or have you changed one in the last 3 months? You don't need to name it.</li>
+        <li>Have you seen a GP about your tiredness or exhaustion in the last 12 months?</li>
+        <li>In the last month, have you been using alcohol, medication or other drugs more than usual to cope, sleep or switch off?</li>
+        <li>In the past month, have you wished you were dead, or had thoughts of killing yourself? If so, have you thought about how, or made plans?</li>
+        <li>In the past 3 months, have you hurt yourself on purpose, or done anything to prepare to end your life?</li>
+        <li>In the past 12 months, have you been admitted to hospital, or seen a crisis or acute mental health team, for your mental health?</li>
+        <li>In the past month, have you had panic attacks most days, seen or heard things others don't, struggled with basic daily tasks, or changed how you eat to cope?</li>
+        <li>Do you feel unsafe at home or in a relationship?</li>
+      </ol>
+    </details>
+  </section>
+
+  <div class="nav">
+    <button type="button" class="sec" id="back">Back</button>
+    <button type="button" class="pri" id="next">Continue</button>
+  </div>
+  <p class="saved" id="saved" aria-live="polite"></p>
+
+  <div class="thanks" id="thanks" hidden tabindex="-1">
+    <h2 id="thanks-h">Thank you</h2>
+    <p>Your answers are with me now. I'll be in touch soon to book a short call, where we'll go through the health and wellbeing questions together.</p>
+    <p>I've cleared your answers from this device.</p>
+  </div>
+</form>
+</main>
+
+<aside class="help" aria-label="Crisis support">
+  <div class="wrap">
+    <h2>If you're struggling right now</h2>
+    <p>Please don't wait for me to read your answers. Reach out to someone today.</p>
+    <p><b>Australia:</b> call <b>000</b> in an emergency, Lifeline <b>13 11 14</b>, or the Suicide Call Back Service <b>1300 659 467</b> (all 24 hours).</p>
+    <p><b>New Zealand:</b> call <b>111</b> in an emergency, or call or text <b>1737</b> (24 hours).</p>
+    <p><b>If you feel unsafe at home:</b> 1800RESPECT <b>1800 737 732</b> (Australia, 24 hours) or Women's Refuge <b>0800 733 843</b> (New Zealand, 24 hours).</p>
+  </div>
+</aside>
+
+<script>
+{
+const KEY='ca-intake-v1';
+const areas=['Energy through the day','Quality of your sleep','Ability to switch off after work','How much your work matters to you right now','Time and energy for life outside work'];
+const scale=document.getElementById('scale');
+scale.innerHTML=areas.map((a,i)=>`<div class="row"><label for="s${i}">${a}</label><output id="o${i}" class="unset" for="s${i}">Not set</output><input type="range" id="s${i}" min="0" max="10" step="1" value="5" data-label="${a}"><div class="ends"><span>0</span><span>10</span></div></div>`).join('');
+
+const f=document.getElementById('f');
+const secs=[...f.querySelectorAll('section[data-step]')];
+const pills=[...document.querySelectorAll('#steps li')];
+const back=document.getElementById('back'),next=document.getElementById('next');
+const done=document.getElementById('done'),out=document.getElementById('out');
+let step=0,touched={},finished=false;
+
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+
+function show(n){
+  step=n;
+  secs.forEach((s,i)=>s.classList.toggle('show',i===n));
+  pills.forEach((p,i)=>{p.classList.toggle('on',i===n);p.classList.toggle('done',i<n)});
+  pills[n].setAttribute('aria-current','step');pills.forEach((p,i)=>{if(i!==n)p.removeAttribute('aria-current')});
+  back.style.visibility=n===0?'hidden':'visible';
+  next.textContent=n===secs.length-1?'Send to Priyanka':'Continue';
+  save();
+}
+
+function others(){
+  [['w_status','w_status_o']].forEach(([n,o])=>{
+    const c=f.querySelector(`input[name=${n}]:checked`);
+    document.getElementById(o).classList.toggle('show',!!c&&c.value==='Other');
+  });
+}
+
+function check(sec){
+  let first=null;
+  sec.querySelectorAll('.q').forEach(q=>{
+    const bad=[...q.querySelectorAll('input,textarea')].some(el=>!el.checkValidity());
+    q.classList.toggle('bad',bad);
+    if(bad&&!first)first=q;
+  });
+  if(first){first.scrollIntoView({block:'center'});const el=first.querySelector('input,textarea');if(el)el.focus({preventScroll:true})}
+  return !first;
+}
+
+function val(q){
+  const radios=q.querySelectorAll('input[type=radio]');
+  if(radios.length){const c=[...radios].find(r=>r.checked);if(!c)return '';const o=q.querySelector('.other');return c.value==='Other'&&o&&o.value.trim()?'Other: '+o.value.trim():c.value}
+  const cb=q.querySelector('input[type=checkbox]');if(cb)return cb.checked?'Yes':'No';
+  const el=q.querySelector('input,textarea');return el?el.value.trim():'';
+}
+
+function text(){
+  const lines=['CALM AMBITION INTAKE FORM (Parts A to D)','Founding client, 3-Month Programme',''];
+  secs.forEach(s=>{
+    lines.push(s.dataset.name.toUpperCase());
+    s.querySelectorAll('.q').forEach(q=>{
+      if(q.querySelector('#scale')){lines.push(q.dataset.q+':');areas.forEach((a,i)=>lines.push(`  ${a}: ${touched['s'+i]?document.getElementById('s'+i).value:'Not answered'}`));return}
+      lines.push(`${q.dataset.q}: ${val(q)||'Not answered'}`);
+    });
+    lines.push('');
+  });
+  lines.push('Parts E and F to be covered on a call.');
+  return lines.join('\n');
+}
+
+function collect(){
+  const d={step,touched,finished};
+  f.querySelectorAll('input,textarea').forEach(el=>{
+    if(el.id==='out')return;
+    if(el.type==='radio'){if(el.checked)d[el.name]=el.value}
+    else if(el.type==='checkbox')d[el.id]=el.checked;
+    else d[el.id]=el.value;
+  });
+  return d;
+}
+function restore(d){
+  if(!d)return;
+  f.querySelectorAll('input,textarea').forEach(el=>{
+    if(el.type==='radio')el.checked=d[el.name]===el.value;
+    else if(el.type==='checkbox')el.checked=!!d[el.id];
+    else if(d[el.id]!=null&&el.id!=='out')el.value=d[el.id];
+  });
+  touched=d.touched||{};finished=!!d.finished;
+  areas.forEach((a,i)=>paint(i));
+  if(typeof d.step==='number')step=Math.min(Math.max(d.step,0),secs.length-1);
+}
+function paint(i){
+  const o=document.getElementById('o'+i),s=document.getElementById('s'+i);
+  o.textContent=touched['s'+i]?s.value:'Not set';o.classList.toggle('unset',!touched['s'+i]);
+}
+let t;
+function save(){
+  clearTimeout(t);
+  t=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(collect()));document.getElementById('saved').textContent='Your answers are saved on this device.'}catch(e){}},300);
+}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+
+const ENDPOINT='https://calm-ambition-checkin.pri-jain.workers.dev/intake';
+
+function payload(){
+  const sections=secs.map(s=>{
+    const items=[];
+    s.querySelectorAll('.q').forEach(q=>{
+      if(q.querySelector('#scale')){areas.forEach((a,i)=>items.push([`Today, 0 to 10: ${a}`,touched['s'+i]?document.getElementById('s'+i).value:'']));return}
+      items.push([q.dataset.q,val(q)]);
+    });
+    return {title:s.dataset.name,items};
+  });
+  return {name:document.getElementById('b_name').value.trim(),email:document.getElementById('b_email').value.trim(),website:document.getElementById('website').value,sections};
+}
+
+function fallback(){
+  finished=true;
+  const txt=text();out.value=txt;
+  const name=document.getElementById('b_name').value.trim();
+  const subj='Intake form'+(name?': '+name:'');
+  const body=encodeURIComponent(txt);
+  document.getElementById('mail').href='mailto:hello@calmambition.com.au?subject='+encodeURIComponent(subj)+(body.length<1800?'&body='+body:'');
+  done.classList.add('show');
+  done.scrollIntoView({block:'start'});
+  save();
+}
+
+let sending=false;
+async function send(){
+  if(sending)return;
+  sending=true;next.disabled=true;next.textContent='Sending…';
+  let ok=false;
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())});
+    ok=r.ok;
+  }catch(e){ok=false}
+  sending=false;next.disabled=false;next.textContent='Send to Priyanka';
+  if(!ok){fallback();return}
+  try{localStorage.removeItem(KEY)}catch(e){}
+  clearTimeout(t);
+  const first=(document.getElementById('b_pref').value.trim()||document.getElementById('b_name').value.trim().split(/\s+/)[0]||'');
+  document.getElementById('thanks-h').textContent=first?`Thank you, ${first}`:'Thank you';
+  [...f.children].forEach(c=>{if(c.id!=='thanks')c.hidden=true});
+  const th=document.getElementById('thanks');th.hidden=false;
+  f.scrollIntoView({block:'start'});th.focus({preventScroll:true});
+}
+
+next.addEventListener('click',()=>{
+  if(!check(secs[step]))return;
+  if(step<secs.length-1){show(step+1);f.scrollIntoView({block:'start'})}
+  else send();
+});
+back.addEventListener('click',()=>{if(step>0){show(step-1);f.scrollIntoView({block:'start'})}});
+pills.forEach((p,i)=>{p.addEventListener('click',()=>{if(i<step)show(i)})});
+
+f.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.type==='range'){touched[el.id]=true;paint(+el.id.slice(1))}
+  const q=el.closest('.q');if(q&&q.classList.contains('bad')&&el.checkValidity())q.classList.remove('bad');
+  others();
+  if(finished)out.value=text();
+  save();
+});
+f.addEventListener('submit',e=>e.preventDefault());
+
+document.getElementById('copy').addEventListener('click',async()=>{
+  out.value=text();
+  const st=document.getElementById('status');
+  try{await navigator.clipboard.writeText(out.value);st.textContent='Copied. Now paste them into an email to hello@calmambition.com.au.'}
+  catch(e){out.focus();out.select();st.textContent='Your answers are selected below. Copy them, then paste them into an email to hello@calmambition.com.au.'}
+});
+document.getElementById('clear').addEventListener('click',()=>{
+  if(!document.getElementById('clear').dataset.sure){document.getElementById('clear').dataset.sure='1';document.getElementById('clear').textContent='Tap again to clear everything';return}
+  try{localStorage.removeItem(KEY)}catch(e){}
+  f.reset();touched={};finished=false;areas.forEach((a,i)=>paint(i));done.classList.remove('show');
+  const c=document.getElementById('clear');delete c.dataset.sure;c.textContent='Clear my answers from this device';
+  document.getElementById('g_date').value=today();document.getElementById('saved').textContent='Cleared from this device.';
+  others();show(0);
+});
+
+restore(load());
+if(!document.getElementById('g_date').value)document.getElementById('g_date').value=today();
+others();show(step);
+}
+</script>
+</body>
+</html>

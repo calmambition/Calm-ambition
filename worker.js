@@ -160,7 +160,7 @@ async function generateReadout(answers, freeText, env) {
 
 // Email sending config
 const FROM_EMAIL = "Calm Ambition <hello@calmambition.com.au>";
-const REPLY_TO_EMAIL = "thecalmcoach.pri@gmail.com"; // replies land in Pri's Gmail
+const REPLY_TO_EMAIL = "hello@calmambition.com.au";
 const BOOKING_URL = "https://calmambition.github.io/Calm-ambition/#contact";
 
 function isAllowedOrigin(origin) {
@@ -305,6 +305,94 @@ async function sendReadoutEmail(toEmail, readout, env) {
   }
 }
 
+// --- Client intake form (intake/index.html) ---
+// Answers only ever go to the coach, never to an address the visitor supplies.
+const INTAKE_TO_EMAIL = "hello@calmambition.com.au";
+const INTAKE_FROM_EMAIL = "Calm Ambition intake <hello@calmambition.com.au>";
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+// Shape: { name, email, sections: [{ title, items: [[label, value], ...] }] }
+function validIntake(b) {
+  if (!b || typeof b !== "object") return false;
+  if (typeof b.name !== "string" || !b.name.trim() || b.name.length > 120) return false;
+  if (typeof b.email !== "string" || b.email.length > 200 || !EMAIL_RE.test(b.email)) return false;
+  if (!Array.isArray(b.sections) || b.sections.length < 1 || b.sections.length > 8) return false;
+  let total = 0;
+  for (const s of b.sections) {
+    if (!s || typeof s.title !== "string" || s.title.length > 80) return false;
+    if (!Array.isArray(s.items) || s.items.length > 40) return false;
+    for (const it of s.items) {
+      if (!Array.isArray(it) || it.length !== 2) return false;
+      const [label, value] = it;
+      if (typeof label !== "string" || label.length > 160) return false;
+      if (typeof value !== "string" || value.length > 3000) return false;
+      total += label.length + value.length;
+    }
+  }
+  return total <= 30000;
+}
+
+function buildIntakeHtml(b) {
+  const sections = b.sections.map((s) => `
+      <tr><td style="padding:26px 40px 6px;font-family:Georgia,'Times New Roman',serif;font-size:21px;color:#2E3D30;border-top:1px solid #DCE6D7;">${esc(s.title)}</td></tr>
+      ${s.items.map(([label, value]) => `
+      <tr><td style="padding:6px 40px;">
+        <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#5C7A5C;">${esc(label)}</div>
+        <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:${value ? "#1E2820" : "#8A8678"};white-space:pre-wrap;">${esc(value || "Not answered")}</div>
+      </td></tr>`).join("")}`).join("");
+
+  return `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#EDE7DA;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EDE7DA;padding:32px 0;"><tr><td align="center">
+    <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#F5F0E8;">
+      <tr><td style="padding:36px 40px 10px;text-align:center;">
+        <div style="font-family:Georgia,'Times New Roman',serif;font-size:18px;letter-spacing:5px;text-transform:uppercase;color:#2E3D30;">Calm Ambition</div>
+        <div style="width:36px;height:1px;background:#A98E5F;margin:12px auto 0;font-size:0;line-height:0;">&nbsp;</div>
+      </td></tr>
+      <tr><td style="padding:18px 40px 18px;">
+        <div style="font-family:Georgia,'Times New Roman',serif;font-size:28px;line-height:1.2;color:#2E3D30;">Intake form: ${esc(b.name)}</div>
+        <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#3D4A3E;padding-top:6px;">Parts A to D. Go through Parts E and F on your call. Reply to this email to reach ${esc(b.email)}.</div>
+      </td></tr>
+      ${sections}
+      <tr><td style="padding:28px 40px 40px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#8A8678;">Contains personal information. Move it into the client's record and delete this email once you have.</td></tr>
+    </table>
+  </td></tr></table>
+  </body></html>`;
+}
+
+function buildIntakeText(b) {
+  const out = [`INTAKE FORM: ${b.name}`, `Reply to this email to reach ${b.email}.`, "Parts A to D. Go through Parts E and F on your call.", ""];
+  for (const s of b.sections) {
+    out.push(s.title.toUpperCase());
+    for (const [label, value] of s.items) out.push(`${label}: ${value || "Not answered"}`);
+    out.push("");
+  }
+  out.push("Contains personal information. Move it into the client's record and delete this email once you have.");
+  return out.join("\n");
+}
+
+async function sendIntakeEmail(b, env) {
+  const name = b.name.replace(/[\r\n]+/g, " ").trim();
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+    },
+    body: JSON.stringify({
+      from: INTAKE_FROM_EMAIL,
+      to: [INTAKE_TO_EMAIL],
+      reply_to: b.email,
+      subject: `Intake form: ${name}`,
+      html: buildIntakeHtml(b),
+      text: buildIntakeText(b),
+    }),
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`Resend error: ${res.status} ${body}`);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -381,6 +469,27 @@ export default {
       } catch (e) {
         console.error("Email send error:", e.message);
         return jsonResponse({ error: "Failed to send email" }, 502, origin);
+      }
+      return jsonResponse({ sent: true }, 200, origin);
+    }
+
+    // --- /intake: email a client's intake answers to the coach ---
+    if (path.endsWith("/intake")) {
+      // Hidden honeypot field: bots fill it, people never see it.
+      if (body && body.website) {
+        return jsonResponse({ sent: true }, 200, origin);
+      }
+      if (!validIntake(body)) {
+        return jsonResponse({ error: "Invalid form" }, 400, origin);
+      }
+      if (!(await rateLimit(env, ip, "intakerate", 5))) {
+        return jsonResponse({ error: "Rate limited. Try again in 1 hour." }, 429, origin);
+      }
+      try {
+        await sendIntakeEmail(body, env);
+      } catch (e) {
+        console.error("Intake send error:", e.message);
+        return jsonResponse({ error: "Failed to send" }, 502, origin);
       }
       return jsonResponse({ sent: true }, 200, origin);
     }
