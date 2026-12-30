@@ -163,8 +163,15 @@ const FROM_EMAIL = "Calm Ambition <hello@calmambition.com.au>";
 const REPLY_TO_EMAIL = "hello@calmambition.com.au";
 const BOOKING_URL = "https://calmambition.github.io/Calm-ambition/#contact";
 
+// Exact matches only, so lookalikes such as https://calmambition.com.au.example.com are refused
+const ALLOWED_ORIGINS = [
+  "https://calmambition.github.io",
+  "https://calmambition.com.au",
+  "https://www.calmambition.com.au",
+];
+
 function isAllowedOrigin(origin) {
-  return origin.includes("calmambition.github.io") || origin.includes("calmambition.com.au");
+  return ALLOWED_ORIGINS.includes(origin);
 }
 
 function corsHeaders(origin) {
@@ -182,11 +189,11 @@ function jsonResponse(obj, status, origin) {
   });
 }
 
-async function rateLimit(env, ip, bucket, max) {
-  const key = `${bucket}:${ip}`;
+async function rateLimit(env, id, bucket, max, ttlSeconds = 3600) {
+  const key = `${bucket}:${id}`;
   const count = parseInt(await env.KV.get(key)) || 0;
   if (count >= max) return false;
-  await env.KV.put(key, String(count + 1), { expirationTtl: 3600 });
+  await env.KV.put(key, String(count + 1), { expirationTtl: ttlSeconds });
   return true;
 }
 
@@ -222,6 +229,46 @@ function validReadout(r) {
     if (typeof s !== "string" || s.length > 600) return false;
   }
   return true;
+}
+
+// --- Readout signing ---
+// /readout signs what it generates and /email only sends a readout carrying that signature,
+// so nobody can use /email to send their own text from our address.
+// The key is derived from RESEND_API_KEY, so there is no extra secret to set.
+const PROOF_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+const MAX_SENDS_PER_READOUT = 2;
+
+async function signingKey(env) {
+  const enc = new TextEncoder();
+  const hmac = { name: "HMAC", hash: "SHA-256" };
+  const root = await crypto.subtle.importKey("raw", enc.encode(env.RESEND_API_KEY), hmac, false, ["sign"]);
+  const derived = await crypto.subtle.sign("HMAC", root, enc.encode("calm-ambition readout signing v1"));
+  return crypto.subtle.importKey("raw", derived, hmac, false, ["sign", "verify"]);
+}
+
+// Every field the email uses, in a fixed order
+function signedBytes(r, issuedAt) {
+  return new TextEncoder().encode(JSON.stringify([
+    issuedAt, r.headline, r.dimensions.map((d) => [d.name, d.level, d.reflection]),
+    r.pattern, r.firstSteps, r.invitation,
+  ]));
+}
+
+async function signReadout(r, env) {
+  const issuedAt = Date.now();
+  const mac = await crypto.subtle.sign("HMAC", await signingKey(env), signedBytes(r, issuedAt));
+  const sig = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return { issuedAt, sig };
+}
+
+// Expects a readout that has already passed validReadout()
+async function hasValidProof(r, env) {
+  const p = r.proof;
+  if (!p || !Number.isInteger(p.issuedAt) || typeof p.sig !== "string" || !/^[0-9a-f]{64}$/.test(p.sig)) return false;
+  const age = Date.now() - p.issuedAt;
+  if (age < -60000 || age > PROOF_MAX_AGE_MS) return false;
+  const mac = Uint8Array.from(p.sig.match(/../g), (h) => parseInt(h, 16));
+  return crypto.subtle.verify("HMAC", await signingKey(env), mac, signedBytes(r, p.issuedAt));
 }
 
 function buildEmailHtml(r) {
@@ -451,6 +498,12 @@ export default {
         console.error("Readout generation error:", e.message);
         return jsonResponse({ error: "Failed to generate readout" }, 502, origin);
       }
+      // A signing problem must not cost the visitor their on-page readout
+      try {
+        if (validReadout(readout)) readout.proof = await signReadout(readout, env);
+      } catch (e) {
+        console.error("Readout signing error:", e.message);
+      }
       return jsonResponse(readout, 200, origin);
     }
 
@@ -465,8 +518,21 @@ export default {
       if (!validReadout(readout)) {
         return jsonResponse({ error: "Invalid readout" }, 400, origin);
       }
+      let proven = false;
+      try {
+        proven = await hasValidProof(readout, env);
+      } catch (e) {
+        console.error("Readout verify error:", e.message);
+      }
+      if (!proven) {
+        return jsonResponse({ error: "Readout not recognised" }, 403, origin);
+      }
       if (!(await rateLimit(env, ip, "emailrate", 6))) {
         return jsonResponse({ error: "Rate limited. Try again in 1 hour." }, 429, origin);
+      }
+      // Lasts at least as long as the signature, so one readout can't be sent to a list of addresses
+      if (!(await rateLimit(env, readout.proof.sig, "readoutsends", MAX_SENDS_PER_READOUT, PROOF_MAX_AGE_MS / 1000))) {
+        return jsonResponse({ error: "This readout has already been sent" }, 429, origin);
       }
 
       try {
