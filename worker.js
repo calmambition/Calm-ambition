@@ -190,6 +190,11 @@ async function rateLimit(env, ip, bucket, max) {
   return true;
 }
 
+// iPhones type curly quotes; straighten them so "I\u2019m" doesn't reach the model as "Im"
+function straightQuotes(s) {
+  return String(s || "").replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
+}
+
 // HTML-escape user-influenced text before placing in the email template
 function esc(s) {
   return String(s == null ? "" : s)
@@ -432,8 +437,8 @@ export default {
       if (!freeText || typeof freeText !== "object") {
         return jsonResponse({ error: "freeText must be object" }, 400, origin);
       }
-      const moment = String(freeText.moment || "").slice(0, 1000).replace(/[^\w\s.,\-()'"]/g, "");
-      const sustainable = String(freeText.sustainable || "").slice(0, 1000).replace(/[^\w\s.,\-()'"]/g, "");
+      const moment = straightQuotes(freeText.moment).slice(0, 1000).replace(/[^\w\s.,\-()'"]/g, "");
+      const sustainable = straightQuotes(freeText.sustainable).slice(0, 1000).replace(/[^\w\s.,\-()'"]/g, "");
 
       if (!(await rateLimit(env, ip, "ratelimit", 10))) {
         return jsonResponse({ error: "Rate limited. Try again in 1 hour." }, 429, origin);

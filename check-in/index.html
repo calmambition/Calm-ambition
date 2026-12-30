@@ -280,7 +280,7 @@ textarea.freetext:focus {
 
 .email-gate p {
   font-size: 14px;
-  color: #A8B8A0;
+  color: var(--ink);
   line-height: 1.8;
   margin-bottom: 20px;
 }
@@ -329,8 +329,7 @@ textarea.freetext:focus {
 
 .email-gate small {
   font-size: 12px;
-  color: #A8B8A0;
-  opacity: 0.7;
+  color: var(--ink);
   line-height: 1.6;
   display: block;
 }
@@ -546,8 +545,8 @@ button.btn-error {
     <!-- Intro State -->
     <div class="state active" id="intro">
       <h1 class="intro h1">How sustainable is the way you're working?</h1>
-      <p class="intro-desc">Fourteen questions. About four minutes. You'll get a personalised readout of where your body, mind, drive and life sit right now, in plain language, with three small things to try.</p>
-      <p class="intro-note">This is a self-reflection tool, not a clinical assessment or diagnosis. An AI model reads your answers to write your readout, and I don't keep the answers themselves. If you enter your email, I get a copy of your readout, which may quote what you wrote, so I can follow up.</p>
+      <p class="intro-desc">Fourteen questions. About four minutes. You'll get a personalised readout of where your body, mind, drive and life sit right now, in plain language, with three small things to try. At the end, I'll ask for your email so I can show you the readout and send you a copy.</p>
+      <p class="intro-note">This is a self-reflection tool, not a clinical assessment or diagnosis. An AI model reads your answers to write your readout, and I don't keep the answers themselves. When you enter your email, I get a copy of your readout, which may quote what you wrote, so I can follow up.</p>
       <button class="btn-primary" onclick="startQuiz()">Begin</button>
     </div>
 
@@ -571,8 +570,8 @@ button.btn-error {
     <!-- Email Gate State -->
     <div class="state" id="emailGate" style="padding-top:56px;">
       <div class="email-gate">
-        <h2>Your results are ready.</h2>
-        <p>Enter your email to see what your score means and receive your personalised readout.</p>
+        <h2>Your readout is ready.</h2>
+        <p>Enter your email to see your personalised readout here and get a copy in your inbox.</p>
         <form class="email-form" onsubmit="submitEmail(event)">
           <input type="email" id="emailInput" placeholder="your@email.com" required>
           <button type="submit" id="emailSubmitBtn">Send My Readout</button>
