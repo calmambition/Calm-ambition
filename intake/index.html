@@ -36,6 +36,14 @@ main{padding:0 max(3vw,12px);margin-top:-64px}
 .steps li{flex:1 0 96px;font-size:13px;color:var(--muted);padding-top:9px;border-top:3px solid var(--line)}
 .steps li.on{color:var(--ink);border-color:var(--sage);font-weight:500}
 .steps li.done{border-color:var(--gold)}
+/* Five labels don't fit on a phone: show five bars and name the current step underneath */
+@media (max-width:600px){
+.steps{position:relative;overflow:visible;padding-bottom:30px;counter-reset:step}
+.steps li{flex:1 1 0;counter-increment:step;padding-top:0}
+.steps li span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.steps li.on span{left:0;top:11px;width:auto;height:auto;clip-path:none;font-size:14px}
+.steps li.on span::before{content:"Step " counter(step) " of 5: "}
+}
 section[data-step]{display:none}section[data-step].show{display:block}
 section h2{font-size:clamp(30px,5vw,40px);margin-bottom:6px}
 .lead{color:var(--muted);margin:0 0 24px;max-width:62ch}
@@ -100,7 +108,7 @@ details ol{padding-left:22px;color:var(--muted)}details li{margin-bottom:8px}
 <main>
 <form class="card" id="f" novalidate>
   <ol class="steps" id="steps" aria-label="Progress">
-    <li>Privacy</li><li>About you</li><li>Work and life</li><li>Your goals</li><li>Check and send</li>
+    <li><span>Privacy</span></li><li><span>About you</span></li><li><span>Work and life</span></li><li><span>Your goals</span></li><li><span>Check and send</span></li>
   </ol>
 
   <section data-step="0" data-name="Part A. Privacy and consent">
