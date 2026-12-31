@@ -628,6 +628,7 @@ function setState(name) {
 }
 
 function startQuiz() {
+  trackEvent('start');
   setState('questions');
   currentStep = 0;
   answers = [];
@@ -705,6 +706,7 @@ async function submitAnswers() {
 
     if (!response.ok) throw new Error('API error');
     readoutData = await response.json();
+    trackEvent('finish');
     setState('emailGate');
   } catch (e) {
     console.error(e);
@@ -720,6 +722,7 @@ async function submitEmail(event) {
   const btn = document.getElementById('emailSubmitBtn');
   btn.textContent = 'Sending…';
   btn.disabled = true;
+  trackEvent('email');
 
   // Notify the coach of the lead via Formspree
   const leadNotify = (async () => {
@@ -794,7 +797,7 @@ function displayReadout() {
 
   html += '<div class="readout-footer">';
   html += '<p class="readout-footer-text">' + r.invitation + '</p>';
-  html += '<a href="https://calmambition.github.io/Calm-ambition/#contact" class="readout-cta">Book a discovery call</a>';
+  html += '<a href="https://calmambition.github.io/Calm-ambition/#contact" class="readout-cta" onclick="trackEvent(\'cta_click\')">Book a discovery call</a>';
   html += '<p class="readout-disclaimer">This readout is for self-reflection only and is not a medical or psychological diagnosis. If you\'re struggling, please speak with your GP or a mental health professional.</p>';
   html += '</div>';
 
@@ -806,7 +809,8 @@ function retryReadout() {
   setTimeout(submitAnswers, 100);
 }
 
-// Google Analytics event tracking
+// Google Analytics events: check_in_view, _start, _finish, _email and _cta_click.
+// Only the event name is sent, never an answer, a readout or an email address.
 function trackEvent(action) {
   if (typeof gtag !== 'undefined') {
     gtag('event', 'check_in_' + action);
