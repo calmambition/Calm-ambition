@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#F5F0E8,#121A14);--card:light-dark(#FAF8F4,#1A241C);--ink:light-dark(#1E2820,#F5F0E8);
@@ -17,7 +17,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.08;margin:0}
 a{color:var(--sage)}
 header{background:var(--band);color:#F5F0E8;padding:28px max(5vw,16px) 96px}
@@ -36,6 +36,14 @@ main{padding:0 max(3vw,12px);margin-top:-64px}
 .steps li{flex:1 0 96px;font-size:13px;color:var(--muted);padding-top:9px;border-top:3px solid var(--line)}
 .steps li.on{color:var(--ink);border-color:var(--sage);font-weight:500}
 .steps li.done{border-color:var(--gold)}
+/* Five labels don't fit on a phone: show five bars and name the current step underneath */
+@media (max-width:600px){
+.steps{position:relative;overflow:visible;padding-bottom:30px;counter-reset:step}
+.steps li{flex:1 1 0;counter-increment:step;padding-top:0}
+.steps li span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.steps li.on span{left:0;top:11px;width:auto;height:auto;clip-path:none;font-size:14px}
+.steps li.on span::before{content:"Step " counter(step) " of 5: "}
+}
 section[data-step]{display:none}section[data-step].show{display:block}
 section h2{font-size:clamp(30px,5vw,40px);margin-bottom:6px}
 .lead{color:var(--muted);margin:0 0 24px;max-width:62ch}
@@ -43,7 +51,7 @@ section h2{font-size:clamp(30px,5vw,40px);margin-bottom:6px}
 .q>label,.q>legend,.qt{display:block;font-weight:400;margin-bottom:8px;padding:0}
 .req{color:var(--gold);font-weight:500}
 .hint{display:block;font-size:14px;color:var(--muted);margin:-4px 0 10px}
-input[type=text],input[type=email],input[type=tel],input[type=date],textarea{width:100%;font:16px/1.5 Jost,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:3px;padding:11px 13px;min-height:46px}
+input[type=text],input[type=email],input[type=tel],input[type=date],textarea{width:100%;font:16px/1.5 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:3px;padding:11px 13px;min-height:46px}
 textarea{min-height:96px;resize:vertical}
 input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,.opt input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 18px}
@@ -62,13 +70,13 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,
 .row{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 12px;align-items:center}
 .row label{font-size:16px}
 .row output{text-align:right;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;color:var(--sage)}
-.row output.unset{font-family:Jost,sans-serif;font-size:13px;color:var(--muted)}
+.row output.unset{font-family:'Hanken Grotesk',sans-serif;font-size:13px;color:var(--muted)}
 .row input{grid-column:1/-1;width:100%;accent-color:var(--sage);height:32px}
 .ends{grid-column:1/-1;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:-6px}
 .err{display:none;color:var(--bad);font-size:15px;margin-top:6px}
 .bad .err{display:block}.bad input[type=text],.bad input[type=email],.bad input[type=tel],.bad input[type=date],.bad textarea{border-color:var(--bad)}
 .nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
-button,.btn{font:400 15px Jost,system-ui,sans-serif;letter-spacing:.04em;min-height:48px;padding:12px 26px;border-radius:2px;cursor:pointer;border:1px solid var(--btn);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button,.btn{font:400 15px 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.04em;min-height:48px;padding:12px 26px;border-radius:2px;cursor:pointer;border:1px solid var(--btn);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .pri{background:var(--btn);color:var(--btnink)}
 .sec{background:transparent;color:var(--btn)}
 .quiet{border:0;background:none;color:var(--muted);text-decoration:underline;padding:12px 0}
@@ -100,7 +108,7 @@ details ol{padding-left:22px;color:var(--muted)}details li{margin-bottom:8px}
 <main>
 <form class="card" id="f" novalidate>
   <ol class="steps" id="steps" aria-label="Progress">
-    <li>Privacy</li><li>About you</li><li>Work and life</li><li>Your goals</li><li>Check and send</li>
+    <li><span>Privacy</span></li><li><span>About you</span></li><li><span>Work and life</span></li><li><span>Your goals</span></li><li><span>Check and send</span></li>
   </ol>
 
   <section data-step="0" data-name="Part A. Privacy and consent">

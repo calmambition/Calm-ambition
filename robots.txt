@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://calmambition.github.io/Calm-ambition/sitemap.xml
+Sitemap: https://calmambition.com.au/sitemap.xml
