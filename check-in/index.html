@@ -100,35 +100,8 @@ body {
   margin-bottom: 40px;
 }
 
-button.btn-primary {
-  padding: 16px 44px;
-  background: var(--charcoal);
-  color: var(--cream);
-  border: none;
-  font-family: 'Jost', sans-serif;
-  font-size: 14px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.2s;
-}
 
-button.btn-primary:hover {
-  background: var(--ink);
-}
 
-button.btn-secondary {
-  padding: 15px 42px;
-  background: var(--charcoal);
-  color: var(--cream);
-  border: none;
-  font-family: 'Jost', sans-serif;
-  font-size: 13px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  cursor: pointer;
-  margin-top: 26px;
-}
 
 button.btn-back {
   background: none;
@@ -263,6 +236,18 @@ textarea.freetext:focus {
   margin-top: 12px;
 }
 
+/* Main buttons: same style as the rest of the site */
+button.btn-primary, button.btn-secondary, .email-form button, .readout-cta, button.btn-error {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 14px 20px;
+  background: #3D5C3D; color: #F5F0E8; border: none; border-radius: 2px; font-family: 'Jost', sans-serif;
+  font-size: 16px; font-weight: 500; line-height: 1.25; letter-spacing: 0; text-transform: none; text-decoration: none; cursor: pointer; transition: background 0.25s ease;
+}
+button.btn-primary::after, .readout-cta::after { content: ''; flex: none; width: 32px; height: 1px; background: currentColor; transform: scaleX(0.5625); transform-origin: left; transition: transform 0.25s ease; }
+button.btn-primary:hover::after, button.btn-primary:focus-visible::after, .readout-cta:hover::after, .readout-cta:focus-visible::after { transform: scaleX(1); }
+button.btn-primary:hover, button.btn-secondary:hover, .email-form button:hover, .readout-cta:hover, button.btn-error:hover { background: #2E3D30; }
+button.btn-primary:focus-visible, button.btn-secondary:focus-visible, .email-form button:focus-visible, .readout-cta:focus-visible, button.btn-error:focus-visible { outline: 2px solid #3D5C3D; outline-offset: 3px; }
+button.btn-secondary { margin-top: 26px; }
+button.btn-error { margin-top: 20px; }
 /* Email Gate */
 .email-gate {
   background: rgba(168, 184, 160, 0.06);
@@ -309,23 +294,7 @@ textarea.freetext:focus {
   color: #9A968E;
 }
 
-.email-form button {
-  background: var(--sage);
-  color: var(--cream);
-  font-family: 'Jost', sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  padding: 12px 20px;
-  border: none;
-  cursor: pointer;
-  white-space: nowrap;
-}
 
-.email-form button:hover {
-  opacity: 0.9;
-}
 
 .email-gate small {
   font-size: 12px;
@@ -472,22 +441,7 @@ textarea.freetext:focus {
   margin: 0 0 26px;
 }
 
-.readout-cta {
-  display: inline-block;
-  padding: 16px 44px;
-  background: var(--sage);
-  color: var(--cream);
-  text-decoration: none;
-  font-size: 14px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  cursor: pointer;
-  border: none;
-}
 
-.readout-cta:hover {
-  opacity: 0.9;
-}
 
 .readout-disclaimer {
   font-size: 12px;
@@ -506,18 +460,6 @@ textarea.freetext:focus {
   margin-bottom: 20px;
 }
 
-button.btn-error {
-  background: var(--sage);
-  color: var(--cream);
-  padding: 14px 36px;
-  font-family: 'Jost', sans-serif;
-  font-size: 13px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  border: none;
-  cursor: pointer;
-  margin-top: 20px;
-}
 
 /* Responsive */
 @media (max-width: 480px) {
