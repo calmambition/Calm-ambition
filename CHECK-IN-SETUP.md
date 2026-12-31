@@ -1,223 +1,69 @@
-# Burnout Check-In Setup Guide
+# Burnout check-in: deploy and test
 
-This guide walks through deploying the AI-powered burnout check-in. The system has three parts: the check-in page, a Cloudflare Worker for API security, and email delivery via Formspree.
+Last checked against the code: 31 December 2026. For how it all fits together, see [BUILD-SUMMARY.md](BUILD-SUMMARY.md).
 
-## 1. Cloudflare Worker Setup
+Everything below is already set up. You only need the first two sections for a normal change.
 
-The Worker holds your Anthropic API key and handles all LLM calls server-side, so the key never reaches the browser.
+## Publish a change
 
-### Install Wrangler
+1. Page wording or layout (`check-in/index.html`): merge to `main`. GitHub Pages publishes it within a few minutes.
+2. Prompt, readout email or limits (`worker.js`): merge to `main`, then deploy from the project folder with `main` up to date:
 
-```bash
-npm install -g wrangler
-```
+   ```bash
+   npx wrangler deploy
+   ```
 
-### Authenticate with Cloudflare
+The order does not matter. The old page works with the new Worker, and the new page works with the old Worker.
 
-```bash
-wrangler login
-```
+## Test after a deploy
 
-This opens your browser to authenticate. Follow the prompts.
+1. Open https://calmambition.github.io/Calm-ambition/check-in/ on your phone.
+2. Complete the check-in with made-up answers and an email address you can open. Type an apostrophe in the free text.
+3. Check the readout appears, has no em dashes and quotes your words correctly.
+4. Check the visitor's copy arrives from hello@calmambition.com.au. Look in junk too.
+5. Check the lead email from Formspree reaches your inbox.
+6. In Google Analytics, open Realtime and look for the `check_in_` events.
 
-### Create a KV Namespace (for rate limiting)
+A real test uses the live AI model and sends real email. You can run 10 readouts and 6 emails an hour from one connection.
 
-```bash
-wrangler kv:namespace create "RATELIMIT"
-```
-
-Copy the namespace ID returned. Update `wrangler.toml`:
-
-```toml
-[[kv_namespaces]]
-binding = "KV"
-id = "your-copied-id-here"
-```
-
-### Set the Anthropic API Key
+## Preview the page on your Mac
 
 ```bash
-wrangler secret put ANTHROPIC_API_KEY
+python3 -m http.server 8123
 ```
 
-Paste your Anthropic API key. It's never stored in code, only in Cloudflare's secure vault.
+Then open http://localhost:8123/check-in/. The questions work, but the readout will not, because the Worker only answers requests from the live site.
 
-Get your API key at: https://console.anthropic.com/account/keys
+## Secrets
 
-### Deploy the Worker
+These live in Cloudflare, never in this repo. Each command asks you to paste the value:
 
 ```bash
-wrangler deploy
+npx wrangler secret put ANTHROPIC_API_KEY
 ```
-
-Output will show your worker URL:
-```
-✓ Deployed to https://calm-ambition-checkin.workers.dev
-```
-
-**Save this URL.** You'll need it in the next step.
-
-## 2. Update the Check-In Page
-
-The check-in page needs to know where to send readout requests.
-
-In `check-in/index.html`, find this line (around line 380):
-
-```javascript
-const response = await fetch('https://worker-url.workers.dev/readout', {
-```
-
-Replace `https://worker-url.workers.dev` with your actual worker URL from step 1.
-
-Example:
-```javascript
-const response = await fetch('https://calm-ambition-checkin.workers.dev/readout', {
-```
-
-## 3. Email Delivery Setup
-
-Readouts are emailed via Formspree (your existing contact form endpoint).
-
-Formspree will automatically send emails to the address submitted. You already have the endpoint (`mkoepynv`) wired up in the check-in page.
-
-### Custom Email Template (Optional)
-
-By default, Formspree sends a simple email. To add a nice template, you can create a custom email with your branding in the check-in page before submitting to Formspree. The current code sends the readout JSON as a field, but you may want to format it nicer.
-
-For now, the default works. Later you can enhance this.
-
-## 4. Service Worker Cache Handling
-
-The site uses a service worker. The check-in page can get stale cache issues on mobile.
-
-**Option A: Exclude from SW caching (simplest)**
-
-In your service worker registration (if you have one), add:
-
-```javascript
-// Exclude check-in from caching
-if (!request.url.includes('/check-in/')) {
-  // cache as normal
-}
-```
-
-**Option B: Version-bust on deploy**
-
-In `check-in/index.html`, add a cache-buster query param:
-
-```html
-<link rel="stylesheet" href="styles.css?v=2024-06-12">
-```
-
-Bump the `v` parameter each time you deploy.
-
-## 5. Testing
-
-### Test locally first
-
-Start the preview server:
 
 ```bash
-npm run dev
+npx wrangler secret put RESEND_API_KEY
 ```
 
-Navigate to `http://localhost:3456/check-in/` (adjust port if different).
+The Resend key also signs readouts. If you change it, anyone at the email step at that moment sees their readout but does not get the emailed copy.
 
-Fill out the quiz with test data. If the worker isn't deployed yet, you'll see an API error at the loading step — that's expected.
+## If something goes wrong
 
-### Test after worker deployment
+| What you see | Likely cause |
+| --- | --- |
+| "Something went wrong" after the questions | The AI request failed. Check the Anthropic spend limit and `ANTHROPIC_API_KEY`. |
+| Readout shows, no visitor email | Resend refused it, the page was open for over 24 hours, or the hourly limit was reached. Check the Resend log. |
+| No lead email | Check the submission and its spam folder in Formspree. |
+| Error 403 from the Worker | The page is not on an allowed address, or the readout was changed after it was written. See `ALLOWED_ORIGINS` in `worker.js`. |
+| Error 429 from the Worker | A rate limit was reached. Hourly limits clear in an hour. |
 
-1. Complete the quiz all the way through
-2. Enter an email address
-3. Check that Formspree receives the submission (you'll see it in your Formspree dashboard)
-4. Verify the readout generates without em dashes (critical for brand compliance)
+To watch the live Worker's errors:
 
-### Test on mobile
-
-After deploying to GitHub Pages:
-
-1. Open https://calmambition.github.io/Calm-ambition/check-in/ on a real phone (iOS or Android)
-2. Complete the quiz
-3. Refresh the page
-4. Verify it loads the latest code, not a cached version
-5. Check the email arrives
-
-If you see stale content on mobile, add version-busting to the CSS/JS includes (Option B above).
-
-## 6. Monitoring & Rate Limiting
-
-The Worker rate-limits to 10 requests/hour per IP. This is stored in your KV namespace and resets hourly.
-
-If a user hits the limit, they get:
-```json
-{ "error": "Rate limited. Try again in 1 hour." }
+```bash
+npx wrangler tail
 ```
 
-No personal data is logged. Only status codes and timing.
+## Moving to calmambition.com.au
 
-### Check usage in Cloudflare Dashboard
-
-1. Log in to Cloudflare
-2. Navigate to Workers > calm-ambition-checkin
-3. Metrics tab shows request counts, errors, and latency
-
-## 7. Analytics
-
-The check-in page includes Google Analytics tracking:
-- `check_in_view` when the page loads
-- You can add more events in the `trackEvent()` function if needed
-
-Currently tracked:
-- Page view on load
-- (Future: quiz start, completion, readout viewed, CTA clicked)
-
-## 8. Troubleshooting
-
-**Worker returns 403 CORS error**
-
-Check that your site origin is `https://calmambition.github.io`. The Worker only allows requests from this origin.
-
-**Worker returns 502 (JSON parse error)**
-
-Claude's response didn't parse as valid JSON. The prompt might need tweaking, or Claude returned incomplete output. Check:
-1. Is `ANTHROPIC_API_KEY` set correctly?
-2. Is the model ID correct? (Should be `claude-sonnet-4-20250514`)
-3. Try retrying the quiz — sometimes the API hiccups
-
-**Email not arriving**
-
-Check Formspree dashboard at https://formspree.io to see:
-1. Did the submission come through?
-2. Is the email address valid?
-3. Check spam/promotions folder
-
-**Stale content on mobile**
-
-The service worker is caching an old version. Either:
-1. Clear the app cache (Settings > Storage > Clear all data)
-2. Use Option B version-busting on next deploy
-3. Hard refresh (Cmd+Shift+R on desktop, or in browser settings on mobile)
-
-## Cost Notes
-
-- **Cloudflare Workers:** Free tier covers 100,000 requests/day. You'll stay well under this.
-- **Anthropic API:** ~0.02 AUD per readout. Hundreds of leads/month costs a few dollars.
-- **Formspree:** Free tier handles emails fine.
-
-Set a spend limit in Anthropic console anyway: https://console.anthropic.com/account/billing
-
-## Deployment Checklist
-
-- [ ] Wrangler installed and authenticated
-- [ ] KV namespace created and ID in wrangler.toml
-- [ ] Anthropic API key set via `wrangler secret put`
-- [ ] Worker deployed successfully
-- [ ] Worker URL copied and pasted into check-in/index.html
-- [ ] check-in link added to main site nav
-- [ ] Service worker cache handling configured
-- [ ] Test quiz completed locally
-- [ ] Test quiz completed on staging/production
-- [ ] Mobile testing done (real device, not just browser emulation)
-- [ ] Email received from Formspree
-- [ ] Readout checked for em dashes (should be zero)
-- [ ] Analytics events firing in GA dashboard
+The Worker already accepts the new address, with or without www. The discovery call link in the readout email is `BOOKING_URL` in `worker.js`. Update it and deploy after the domain is live.

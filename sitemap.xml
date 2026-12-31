@@ -1,45 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://calmambition.github.io/Calm-ambition/</loc>
-    <lastmod>2026-06-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://calmambition.com.au/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
-    <loc>https://calmambition.github.io/Calm-ambition/blog.html</loc>
-    <lastmod>2026-06-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://calmambition.com.au/about/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
-    <loc>https://calmambition.github.io/Calm-ambition/blog-habit-formation-myth.html</loc>
-    <lastmod>2026-07-29</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://calmambition.com.au/method/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
-    <loc>https://calmambition.github.io/Calm-ambition/blog-cortisol-not-the-enemy.html</loc>
-    <lastmod>2026-06-24</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://calmambition.com.au/burnout/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
-    <loc>https://calmambition.github.io/Calm-ambition/blog-signs-of-burnout.html</loc>
-    <lastmod>2026-06-11</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://calmambition.com.au/faq/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
-    <loc>https://calmambition.github.io/Calm-ambition/blog-why-high-performers.html</loc>
-    <lastmod>2026-06-11</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://calmambition.com.au/check-in/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
-    <loc>https://calmambition.github.io/Calm-ambition/blog-burnout-recovery-timeline.html</loc>
-    <lastmod>2026-06-11</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://calmambition.com.au/resources/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://calmambition.com.au/resources/energy-audit/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://calmambition.com.au/resources/reset/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://calmambition.com.au/blog.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://calmambition.com.au/blog-habit-formation-myth.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://calmambition.com.au/blog-cortisol-not-the-enemy.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://calmambition.com.au/blog-signs-of-burnout.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://calmambition.com.au/blog-why-high-performers.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://calmambition.com.au/blog-burnout-recovery-timeline.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>

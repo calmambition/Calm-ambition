@@ -1,3 +1,5 @@
+> **Out of date.** This was the first-time setup checklist from the original build. Use [CHECK-IN-SETUP.md](CHECK-IN-SETUP.md) instead.
+
 # Check-In Deployment Checklist (Quick Start)
 
 Copy and paste this into a terminal, one section at a time.
