@@ -16,15 +16,17 @@
 <meta property="og:title" content="Calm Ambition | Burnout Recovery Coaching">
 <meta property="og:description" content="For ambitious professionals performing well externally and quietly running on empty. Private 12-week coaching to recover properly and perform sustainably.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://calmambition.com.au/images/logo/logo-lockup-dark-1600x900.png">
+<meta property="og:image" content="https://calmambition.com.au/images/logo/share-1200x630.png">
 <meta property="og:url" content="https://calmambition.com.au/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Calm Ambition | Burnout Recovery Coaching">
 <meta name="twitter:description" content="For ambitious professionals performing well externally and quietly running on empty. Private 12-week coaching to recover properly and perform sustainably.">
-<meta name="twitter:image" content="https://calmambition.com.au/images/logo/logo-lockup-dark-1600x900.png">
+<meta name="twitter:image" content="https://calmambition.com.au/images/logo/share-1200x630.png">
 <link rel="canonical" href="https://calmambition.com.au/">
-<link rel="icon" type="image/png" sizes="512x512" href="images/logo/favicon-512.png">
-<link rel="apple-touch-icon" sizes="180x180" href="images/logo/favicon-512.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="images/logo/icon.svg">
+<link rel="apple-touch-icon" href="images/logo/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <title>Calm Ambition | Burnout Recovery Coaching for Professionals</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="pri-2.webp" type="image/webp" fetchpriority="high">
@@ -36,7 +38,7 @@
   "name": "Calm Ambition",
   "description": "Private burnout recovery coaching for high-achieving professionals. A 12-week coaching programme to recover properly and perform sustainably.",
   "url": "https://calmambition.com.au/",
-  "image": "https://calmambition.com.au/images/logo/logo-lockup-dark-1600x900.png",
+  "image": "https://calmambition.com.au/images/logo/share-1200x630.png",
   "areaServed": [
     { "@type": "Country", "name": "Australia" },
     { "@type": "Country", "name": "New Zealand" }
@@ -59,7 +61,7 @@
 </head>
 <body>
 <nav id="nav">
-    <a href="#hero" class="nav-logo" onclick="showPage('home')">Calm Ambition</a>
+    <a href="#hero" class="nav-logo" onclick="showPage('home')"><img class="wordmark-img" src="images/logo/wordmark.svg" width="184" height="11" alt="Calm Ambition"></a>
     <button class="mobile-menu-toggle" id="mobileMenuToggle" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobileNav">Menu</button>
     <ul class="nav-links" id="mobileNav">
       <li><a href="method/">Approach</a></li>
@@ -76,7 +78,7 @@
 </main>
 <main id="contactPage" class="page"><section id="contact"><div class="section-inner"><div class="contact-grid"><div class="contact-text contact-intro reveal"><span class="section-label">Get in Touch</span><h2 class="section-title">Ready to perform<br><em>differently?</em></h2><div class="divider"></div><p>The discovery call is a 30-minute conversation. No pitch. No pressure. Just an honest look at where you are, what you're carrying, and whether this is the right fit right now.</p></div><form class="contact-form reveal" id="contactForm" onsubmit="handleFormSubmit(event)" novalidate><div class="form-row"><div class="form-group"><label for="fname">First Name</label><input type="text" id="fname" name="fname" placeholder="Your name" required></div><div class="form-group"><label for="lname">Last Name</label><input type="text" id="lname" name="lname" placeholder="Last name"></div></div><div class="form-group"><label for="email">Email Address</label><input type="email" id="email" name="email" placeholder="your@email.com" required></div><div class="form-group"><label for="role">What do you do?</label><input type="text" id="role" name="role" placeholder="Your role, industry, or current focus"></div><div class="form-group"><label for="message">What's bringing you here?</label><textarea id="message" name="message" placeholder="Tell me a little about where you are right now..."></textarea></div><button type="submit" class="btn form-submit">Apply for a discovery call</button><p class="form-error" id="formStatus" role="alert"></p></form><div class="contact-text contact-more reveal"><div class="call-steps" id="callSteps"><h3 class="call-steps-title">How the discovery call works</h3><ol class="call-list"><li class="call-step open"><button type="button" class="call-head" aria-expanded="true" aria-controls="callStep1"><span class="call-num" aria-hidden="true">1</span><span class="call-name">You apply</span></button><div class="call-body" id="callStep1"><p>A few lines in the form is enough. I read every application myself and reply within 48 hours to arrange a time.</p></div></li><li class="call-step"><button type="button" class="call-head" aria-expanded="false" aria-controls="callStep2"><span class="call-num" aria-hidden="true">2</span><span class="call-name">Where you are right now</span></button><div class="call-body" id="callStep2"><p>We meet by video for 30 minutes. I ask what is going on and what you are carrying. You don't need to prepare anything.</p></div></li><li class="call-step"><button type="button" class="call-head" aria-expanded="false" aria-controls="callStep3"><span class="call-num" aria-hidden="true">3</span><span class="call-name">What isn't working</span></button><div class="call-body" id="callStep3"><p>We get specific about what is draining you and what you have already tried.</p></div></li><li class="call-step"><button type="button" class="call-head" aria-expanded="false" aria-controls="callStep4"><span class="call-num" aria-hidden="true">4</span><span class="call-name">Whether this is the right fit</span></button><div class="call-body" id="callStep4"><p>I tell you plainly if coaching is the right support. If what you describe needs a therapist, I'll say so. There is no pitch and no obligation.</p></div></li></ol></div><div class="contact-details"><div class="contact-detail">Location <strong>Remote across Australia and New Zealand, based in Sydney</strong></div></div><div class="contact-image"><img src="notebook.webp" alt="Notebook and pen" width="1400" height="933" loading="lazy"></div></div></div></div></section></main>
 <div class="apply-bar" id="applyBar"><span>Free 30-minute call</span><a href="#contact" class="btn btn-cream" onclick="showPage('contact')">Apply for a call</a></div><footer>
-    <div class="footer-brand"><div class="footer-logo">Calm Ambition</div><div class="footer-tagline">Perform sustainably. Live fully.</div></div>
+    <div class="footer-brand"><div class="footer-logo"><img class="wordmark-img" src="images/logo/wordmark-cream.svg" width="184" height="11" alt="Calm Ambition"></div><div class="footer-tagline">Perform sustainably. Live fully.</div></div>
     <ul class="footer-links">
       <li><a href="method/">Approach</a></li>
       <li><a href="about/">About</a></li>

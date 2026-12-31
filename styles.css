@@ -140,59 +140,9 @@ section { position: relative; }
 .footer-tagline { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--stone); }
 .footer-copy { font-size: 0.7rem; color: rgba(168,184,160,0.5); letter-spacing: 0.08em; }
 
-/* ——— Maison full lockup: hairline / wordmark / hairline (hero, ceremonial moments) ——— */
-.ca-logo {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5em;
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 500;
-  font-size: var(--ca-logo-size, 30px);
-  letter-spacing: 0.34em;
-  text-indent: 0.34em;
-  text-transform: uppercase;
-  line-height: 1;
-  color: var(--dark);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.ca-logo::before, .ca-logo::after {
-  content: '';
-  width: 5em;
-  height: 1px;
-  background: var(--ca-gold);
-}
-
-/* ——— Maison monogram: CA between hairlines (avatar chips, small marks) ——— */
-.ca-monogram {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.24em;
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 500;
-  font-size: var(--ca-logo-size, 28px);
-  letter-spacing: 0.12em;
-  text-indent: 0.12em;
-  line-height: 1;
-  color: var(--dark);
-  text-decoration: none;
-}
-.ca-monogram::before, .ca-monogram::after {
-  content: '';
-  width: 1.16em;
-  height: 1px;
-  background: var(--ca-gold);
-}
-
-/* ——— Reversed (dark backgrounds) ——— */
-.ca-reverse { color: var(--cream); }
-.ca-reverse.ca-logo::before, .ca-reverse.ca-logo::after,
-.ca-reverse.ca-monogram::before, .ca-reverse.ca-monogram::after {
-  background: var(--ca-gold-light);
-}
-a.ca-logo:hover, a.ca-monogram:hover { opacity: 0.72; transition: opacity 0.25s ease; }
+/* Master wordmark (images/logo/wordmark.svg, wordmark-cream.svg). Size it with font-size on the parent. */
+.wordmark-img { display: block; height: 0.67em; width: auto; }
+.nav-logo { padding: 14px 0; margin-top: -14px; margin-bottom: -14px; }
 
 .reveal { opacity: 0; transition: opacity 0.6s ease; }
 .reveal.visible { opacity: 1; }
