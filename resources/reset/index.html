@@ -54,7 +54,11 @@
   .circle .cnt { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 14px; color: rgba(245,240,232,0.85); margin-top: 4px; }
   .rounds { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #8A9684; margin-top: 22px; }
   .ctrl { display: flex; gap: 12px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
-  .btn-dark { border: none; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; padding: 14px 30px; border-radius: 2px; cursor: pointer; background: #1E2820; color: #F5F0E8; transition: all .2s ease; }
+.btn-dark {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 14px 20px;
+  background: #3D5C3D; color: #F5F0E8; border: none; border-radius: 2px; font-family: 'Jost', sans-serif;
+  font-size: 16px; font-weight: 500; line-height: 1.25; letter-spacing: 0; text-transform: none; text-decoration: none; cursor: pointer; transition: background 0.25s ease;
+}
   .btn-dark:hover { background: #2E3D30; }
   .btn-line { background: transparent; border: 1px solid #C9C3B5; color: #5B6B58; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; padding: 13px 22px; cursor: pointer; border-radius: 2px; }
   .btn-line:hover { border-color: #5C7A5C; color: #3D5C3D; }
